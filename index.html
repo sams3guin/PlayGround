@@ -36,7 +36,7 @@ const keys={};addEventListener('keydown',e=>{keys[e.key.toLower?e.key.toLower():
 let state='menu',count=0,countPhase=0,elapsed=0,playerPos=0,aiPos=0,speed=0,gear=0,rpm=1.2,throttle=false,braking=false,clutching=false,finishDelay=0,won=false;
 const redline=8.2, raceDist=402.336;
 function reset(){elapsed=0;playerPos=0;aiPos=0;speed=0;gear=0;rpm=1.2;count=0;countPhase=0;finishDelay=0;won=false;state='count';document.getElementById('finish').classList.remove('show');document.getElementById('countdown').classList.remove('hidden','go')}
-document.getElementById('launch').onclick=()=>{document.getElementById('start').classList.add('hidden');reset()};document.getElementById('again').onclick=()=>reset();
+document.getElementById('launch').onclick=()=>{document.getElementById('start').classList.add('hidden');reset();};document.getElementById('again').onclick=()=>reset();
 function shift(){if(state==='race'&&gear<5){gear++;speed*=.82;rpm=4.2}}
 document.getElementById('shiftBtn').onpointerdown=e=>{e.preventDefault();shift()};
 function bindPedal(id,property){const el=document.getElementById(id);const press=e=>{e.preventDefault();el.setPointerCapture?.(e.pointerId);el.classList.add('active');window[property]=true};const release=e=>{e.preventEvent?.();el.classList.remove('active');window[property]=false};el.addEventListener('pointerdown',press);el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('lostpointercapture',release)}
